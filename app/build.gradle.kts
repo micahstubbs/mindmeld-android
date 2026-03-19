@@ -100,6 +100,16 @@ android {
             storePassword = System.getenv("ELEMENT_ANDROID_NIGHTLY_STOREPASSWORD")
                 ?: project.property("signing.element.nightly.storePassword") as? String?
         }
+        // MindMeld: release signing config
+        register("mindmeldRelease") {
+            keyAlias = "mindmeld"
+            keyPassword = System.getenv("MINDMELD_KEY_PASSWORD") ?: ""
+            storeFile = file(
+                System.getenv("MINDMELD_KEYSTORE_PATH")
+                    ?: "${System.getProperty("user.home")}/keys/mindmeld/mindmeld-release.keystore"
+            )
+            storePassword = System.getenv("MINDMELD_KEYSTORE_PASSWORD") ?: ""
+        }
     }
 
     val baseAppName = BuildTimeConfig.APPLICATION_NAME
@@ -126,7 +136,12 @@ android {
                 "login_redirect_scheme",
                 oidcRedirectSchemeBase,
             )
-            signingConfig = signingConfigs.getByName("debug")
+            // MindMeld: use release signing if keystore exists, else fall back to debug
+            signingConfig = if (file("${System.getProperty("user.home")}/keys/mindmeld/mindmeld-release.keystore").exists()) {
+                signingConfigs.getByName("mindmeldRelease")
+            } else {
+                signingConfigs.getByName("debug")
+            }
 
             optimization {
                 enable = true
