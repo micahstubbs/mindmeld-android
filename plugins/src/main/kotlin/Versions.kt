@@ -31,21 +31,21 @@ import org.gradle.jvm.toolchain.JavaLanguageVersion
 
 /**
  * Year of the version on 2 digits.
- * Do not update this value. it is updated by the release script.
+ * MindMeld fork: using own version scheme starting from 0.1.0
  */
 private const val versionYear = 26
 
 /**
  * Month of the version on 2 digits. Value must be in [1,12].
- * Do not update this value. it is updated by the release script.
+ * MindMeld fork: month of this release
  */
 private const val versionMonth = 3
 
 /**
  * Release number in the month. Value must be in [0,99].
- * Do not update this value. it is updated by the release script.
+ * MindMeld fork: release number
  */
-private const val versionReleaseNumber = 3
+private const val versionReleaseNumber = 0
 
 object Versions {
     /**
