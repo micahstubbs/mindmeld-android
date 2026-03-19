@@ -119,7 +119,7 @@ class DefaultPinnedMessagesBannerFormatterTest {
         sequenceOf(
             FailedToParseMessageLikeContent("", ""),
             FailedToParseStateContent("", "", ""),
-            UnknownContent,
+            UnknownContent(),
         ).forEach { type ->
             val message = createRoomEvent(false, senderName, type)
             val result = formatter.format(message)

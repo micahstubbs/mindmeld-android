@@ -23,6 +23,7 @@ import io.element.android.features.messages.impl.timeline.model.event.TimelineIt
 import io.element.android.features.messages.impl.timeline.model.event.TimelineItemStateEventContent
 import io.element.android.features.messages.impl.timeline.model.event.TimelineItemStickerContent
 import io.element.android.features.messages.impl.timeline.model.event.TimelineItemTextBasedContent
+import io.element.android.features.messages.impl.timeline.model.event.TimelineItemMindMeldContent
 import io.element.android.features.messages.impl.timeline.model.event.TimelineItemUnknownContent
 import io.element.android.features.messages.impl.timeline.model.event.TimelineItemVideoContent
 import io.element.android.features.messages.impl.timeline.model.event.TimelineItemVoiceContent
@@ -59,6 +60,7 @@ internal fun TimelineItem.Event.canBeGrouped(): Boolean {
         is TimelineItemPollContent,
         is TimelineItemVoiceContent,
         TimelineItemRedactedContent,
+        is TimelineItemMindMeldContent,
         TimelineItemUnknownContent,
         is TimelineItemLegacyCallInviteContent,
         is TimelineItemRtcNotificationContent -> false
@@ -86,7 +88,7 @@ internal fun MatrixTimelineItem.Event.canBeDisplayedInBubbleBlock(): Boolean {
         is FailedToParseStateContent,
         is ProfileChangeContent,
         is RoomMembershipContent,
-        UnknownContent,
+        is UnknownContent,
         is LegacyCallInviteContent,
         CallNotifyContent,
         is StateContent -> false

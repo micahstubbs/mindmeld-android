@@ -12,6 +12,8 @@ import dev.zacsweers.metro.Inject
 import io.element.android.features.messages.impl.timeline.model.event.TimelineItemEventContent
 import io.element.android.features.messages.impl.timeline.model.event.TimelineItemLegacyCallInviteContent
 import io.element.android.features.messages.impl.timeline.model.event.TimelineItemRtcNotificationContent
+import io.element.android.features.messages.impl.timeline.model.event.TimelineItemMindMeldContent
+import io.element.android.features.messages.impl.timeline.model.event.MindMeldEventType
 import io.element.android.features.messages.impl.timeline.model.event.TimelineItemUnknownContent
 import io.element.android.libraries.matrix.api.core.EventId
 import io.element.android.libraries.matrix.api.core.SessionId
@@ -95,7 +97,18 @@ class TimelineItemContentFactory(
             is PollContent -> pollFactory.create(eventId, isEditable, isOutgoing, itemContent)
             is UnableToDecryptContent -> utdFactory.create(itemContent)
             is CallNotifyContent -> TimelineItemRtcNotificationContent()
-            is UnknownContent -> TimelineItemUnknownContent
+            is UnknownContent -> {
+                val eventType = itemContent.eventType
+                if (eventType != null && eventType.startsWith("now.mindmeld.")) {
+                    TimelineItemMindMeldContent(
+                        eventType = eventType,
+                        mindMeldType = MindMeldEventType.fromEventType(eventType),
+                        rawBody = itemContent.rawBody,
+                    )
+                } else {
+                    TimelineItemUnknownContent
+                }
+            }
         }
     }
 }

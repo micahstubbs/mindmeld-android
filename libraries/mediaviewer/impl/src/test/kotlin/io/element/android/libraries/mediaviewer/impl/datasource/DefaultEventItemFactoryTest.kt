@@ -85,7 +85,7 @@ class DefaultEventItemFactoryTest {
                 mediaSource = MediaSource("")
             ),
             UnableToDecryptContent(data = UnableToDecryptContent.Data.Unknown, threadInfo = null),
-            UnknownContent,
+            UnknownContent(),
         )
         contents.forEach {
             val result = factory.create(

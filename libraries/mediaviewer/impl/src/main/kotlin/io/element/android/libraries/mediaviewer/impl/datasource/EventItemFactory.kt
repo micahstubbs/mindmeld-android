@@ -75,7 +75,7 @@ class EventItemFactory(
             is StateContent,
             is StickerContent,
             is UnableToDecryptContent,
-            UnknownContent -> {
+            is UnknownContent -> {
                 Timber.w("Should not happen: ${content.javaClass.simpleName}")
                 null
             }

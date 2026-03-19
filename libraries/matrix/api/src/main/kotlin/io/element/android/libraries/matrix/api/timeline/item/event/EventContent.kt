@@ -106,4 +106,7 @@ data object LegacyCallInviteContent : EventContent
 
 data object CallNotifyContent : EventContent
 
-data object UnknownContent : EventContent
+data class UnknownContent(
+    val eventType: String? = null,
+    val rawBody: String? = null,
+) : EventContent

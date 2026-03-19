@@ -124,7 +124,7 @@ internal fun InReplyToDetails.Ready.metadata(hideImage: Boolean): InReplyToMetad
     is ProfileChangeContent,
     is RoomMembershipContent,
     is StateContent,
-    UnknownContent,
+    is UnknownContent,
     is LegacyCallInviteContent,
     is CallNotifyContent,
     null -> null

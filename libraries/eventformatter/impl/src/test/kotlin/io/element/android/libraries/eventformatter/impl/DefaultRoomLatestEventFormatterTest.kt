@@ -136,7 +136,7 @@ class DefaultRoomLatestEventFormatterTest {
             sequenceOf(
                 FailedToParseMessageLikeContent("", ""),
                 FailedToParseStateContent("", "", ""),
-                UnknownContent,
+                UnknownContent(),
             ).forEach { type ->
                 val message = createLatestEvent(false, senderName, type)
                 val result = formatter.format(message, isDm)

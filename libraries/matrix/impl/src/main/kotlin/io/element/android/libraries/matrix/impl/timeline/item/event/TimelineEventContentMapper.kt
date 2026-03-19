@@ -107,7 +107,10 @@ class TimelineEventContentMapper(
                                 threadInfo = extractThreadInfo(it.content),
                             )
                         }
-                        is MsgLikeKind.Other -> UnknownContent
+                        is MsgLikeKind.Other -> {
+                            val eventTypeStr = (kind.eventType as? org.matrix.rustcomponents.sdk.MessageLikeEventType.Other)?.v1
+                            UnknownContent(eventType = eventTypeStr)
+                        }
                     }
                 }
                 is TimelineItemContent.ProfileChange -> {
@@ -135,7 +138,7 @@ class TimelineEventContentMapper(
                 is TimelineItemContent.CallInvite -> LegacyCallInviteContent
                 is TimelineItemContent.RtcNotification -> CallNotifyContent
                 is TimelineItemContent.LiveLocation -> {
-                    UnknownContent
+                    UnknownContent(eventType = "m.location.live")
                 }
             }
         }
